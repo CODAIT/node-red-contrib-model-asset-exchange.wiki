@@ -13,8 +13,10 @@ To contribute a new MAX microservice node to node-red-contrib-model-asset-exchan
 1. Open https://developer.ibm.com/exchanges/models/ in a browser.
 2. Navigate to the desired model page.
 3. Open the **Try the API** link.
-4. Download the swagger specification from the listed URL, e.g. `http://max-object-detector.max.us-south.containers.appdomain.cloud/swagger.json`.
-5. Save the swagger specification in `CONTRIB-HOME/swagger`.
+4. Download the swagger specification from the listed URL, e.g. `http://max-object-detector.max.us-south.containers.appdomain.cloud/swagger.json` and save the swagger specification in `CONTRIB-HOME/swagger/`.
+   ```
+   $ curl https://max-inception-resnet-v2.max.us-south.containers.appdomain.cloud/swagger.json -o swagger/inception-resnet-v2.json
+   ```
 
 ### Generate the code
 We are using https://github.com/node-red/node-red-nodegen to generate node modules.
@@ -23,6 +25,37 @@ We are using https://github.com/node-red/node-red-nodegen to generate node modul
    $ npm install -g node-red-nodegen
    ```
 
+2. Generate the base code, replacing `inception-resnet-v2` with the appropriate name.
+
+   ```
+   $ node-red-nodegen swagger/inception-resnet-v2.json --module inception-resnet-v2 --name max-inception-resnet-v2 --category "Model Asset eXchange"
+   ```
+
+3. Remove unnecessary artifacts from the generated directory
+
+   ```
+   $ rm inception-resnet-v/LICENSE inception-resnet-v/README.md inception-resnet-v/package.json
+   ```
+
+
 ### Customize the code
+
+
+### Update the node-red-contrib-model-asset-exchange package.json
+
+1. In the repository's root, edit `package.json`, and append a new child to the `nodes` property, following the existing pattern.
+ 
+  ```
+"node-red": {
+   "nodes": {
+     "image-caption-generator": "image-caption-generator/node.js",
+     "facial-age-estimator": "facial-age-estimator/node.js",
+     "facial-recognizer": "facial-recognizer/node.js",
+     "object-detector": "object-detector/node.js",
+     "human-pose-estimator": "human-pose-estimator/node.js",
+     "audio-classifier": "audio-classifier/node.js",
+     "inception-resnet-v2": "inception-resnet-v2/node.js"
+   }
+  ``` 
 
 ### Create test cases
