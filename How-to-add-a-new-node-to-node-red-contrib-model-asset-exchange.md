@@ -34,12 +34,19 @@ We are using https://github.com/node-red/node-red-nodegen to generate node modul
 3. Remove unnecessary artifacts from the generated directory
 
    ```
-   $ rm inception-resnet-v/LICENSE inception-resnet-v/README.md inception-resnet-v/package.json inception-resnet-v/icons/icon.png
+   $ rm inception-resnet-v2/LICENSE inception-resnet-v2/README.md inception-resnet-v2/package.json inception-resnet-v2/icons/icon.png
    ```
-
-
 ### Customize the code
 
+1. Copy the CODAIT icon to the generated directory.
+
+  ```
+  $ cp object_detector/icons/* inception-resnet-v2/icons/
+  ```
+
+2. Edit `node.html`
+  * Change the value of the `icon` property from `icons.png` to `max-logo.svg`.
+  * Change the color from its default to `#0bc6c0`.
 
 ### Update the node-red-contrib-model-asset-exchange package.json
 
