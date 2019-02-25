@@ -34,7 +34,7 @@ We are using https://github.com/node-red/node-red-nodegen to generate node modul
 3. Remove unnecessary artifacts from the generated directory
 
    ```
-   $ rm inception-resnet-v/LICENSE inception-resnet-v/README.md inception-resnet-v/package.json
+   $ rm inception-resnet-v/LICENSE inception-resnet-v/README.md inception-resnet-v/package.json inception-resnet-v/icons/icon.png
    ```
 
 
