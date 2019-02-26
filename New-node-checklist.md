@@ -16,8 +16,8 @@ The following verification tests must be completed before a MAX new node may be 
      > Note: by default the code generator uses `get_metadata` as method name. Customization is required.
   - If a method supports optional parameters (as defined by the API spec), a value can be provided.
 - Add an appropriate input node and a debug node to the flow. Deploy the flow.
-  - Verify that every method returns the expected results:
-   - **Metadata** method returns the expected data structures
+  - Verify that _every_ method returns the expected results:
+   - **metadata** method returns the expected data structures
      - MSG.PAYLOAD (`id`, `name`, `description`, and `license` properties):
 
      ``` 
@@ -40,3 +40,15 @@ The following verification tests must be completed before a MAX new node may be 
      }
      ```
   
+   - **predict** method returns the expected data structures
+     - MSG.PAYLOAD (`id`, `name`, `description`, and `license` properties):
+
+     ```
+    
+     ```
+
+     - COMPLETE MSG OBJECT (`payload`, `_msgid`, `statusCode`, `headers`, `responseUrl`, and `details` properties):
+
+     ```
+
+     ```
