@@ -1,10 +1,41 @@
 The following verification tests must be completed before a MAX new node may be officially added to the `node-red-contrib-model-asset-exchange` module:
 
-- Verify that the new node is listed under the **Model Asset eXchange category**
-- Verify that the expected information (as defined in the model's README and API spec) is listed under the **Node Help**:
-  - Summary
-  - Every endpoint is mapped to a "method"
+- Verify that the new node is listed under the **Model Asset eXchange** category
+- Select the node and verify that the expected information (as defined in the model's README and API spec) is listed under the **Node Help**:
+  - Overview (description of what the model does)
+  - Every endpoint listed in the API spec (e.g. metadata, predict) is mapped to a "method"
   - Inputs and outputs are properly defined for each method
-- Add the node to the workspace
+- Add the node to the workspace. Verify the following:
+  - The service drop down only contains one entry: **Add a new ...**.
+  - Add a service. (Don't enter any information.)
+    - The default value for **Host** is the correct URL for the hosted demo service instance.
+    - The default **name** is `cloud`.
+  - The method drop-down displays the **predict** method by default.
+  - The method drop-down contains an entry for every endpoint that the model-serving microservice exposes.
+  - If a method supports optional parameters (as defined by the API spec), a value can be provided.
+- Add an appropriate input node and a debug node to the flow. Deploy the flow.
+  - Verify that every method returns the expected results:
+   - **Metadata** method returns the expected data structures
+     - MSG.PAYLOAD: `id`, `name`, `description`, and `license` properties
 
+     ``` 
+      {"id":"...", 
+       "name":"...",  
+       "description":"...",  
+       "license":"..."}
+     ```
+
+     - COMPLETE MSG OBJECT (`payload`, `_msgid`, `statusCode`, `headers`, `responseUrl`, and `detail` properties):
+
+     ```
+    {
+     "payload":
+         {"id":"...", "name":"...",  "description":"...",  "license":"..."},
+     "_msgid":"...",
+     "statusCode":200,
+     "headers":{"date":"Tue, 26 Feb 2019 01:24:06 GMT","content-type":"application/json","content-length":"147","connection":"close"},
+     "responseUrl":"...",
+     "details":{"id":"...","name":"...","description":"...","license":"..."}}
+```
+  
 
