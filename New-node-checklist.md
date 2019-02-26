@@ -6,17 +6,19 @@ The following verification tests must be completed before a MAX new node may be 
   - Every endpoint listed in the API spec (e.g. metadata, predict) is mapped to a "method"
   - Inputs and outputs are properly defined for each method
 - Add the node to the workspace. Verify the following:
-  - The service drop down only contains one entry: **Add a new ...**.
+  - The service drop down only contains one entry: **Add new ...**.
   - Add a service. (Don't enter any information.)
     - The default value for **Host** is the correct URL for the hosted demo service instance.
     - The default **name** is `cloud`.
   - The method drop-down displays the **predict** method by default.
   - The method drop-down contains an entry for every endpoint that the model-serving microservice exposes.
+   - Each model exposes at least two endpoints: `metadata` and `predict`. (Strings are defined in `/locales/`)
+     > Note: by default the code generator uses `get_metadata` as method name. Customization is required.
   - If a method supports optional parameters (as defined by the API spec), a value can be provided.
 - Add an appropriate input node and a debug node to the flow. Deploy the flow.
   - Verify that every method returns the expected results:
    - **Metadata** method returns the expected data structures
-     - MSG.PAYLOAD: `id`, `name`, `description`, and `license` properties
+     - MSG.PAYLOAD (`id`, `name`, `description`, and `license` properties):
 
      ``` 
       {"id":"...", 
@@ -25,17 +27,16 @@ The following verification tests must be completed before a MAX new node may be 
        "license":"..."}
      ```
 
-     - COMPLETE MSG OBJECT (`payload`, `_msgid`, `statusCode`, `headers`, `responseUrl`, and `detail` properties):
+     - COMPLETE MSG OBJECT (`payload`, `_msgid`, `statusCode`, `headers`, `responseUrl`, and `details` properties):
 
      ```
-    {
-     "payload":
-         {"id":"...", "name":"...",  "description":"...",  "license":"..."},
-     "_msgid":"...",
-     "statusCode":200,
-     "headers":{"date":"Tue, 26 Feb 2019 01:24:06 GMT","content-type":"application/json","content-length":"147","connection":"close"},
-     "responseUrl":"...",
-     "details":{"id":"...","name":"...","description":"...","license":"..."}}
-```
+     {
+      "payload": {"id":"...", "name":"...",  "description":"...",  "license":"..."},
+      "_msgid":"...",
+      "statusCode":200,
+      "headers":{"date":"...","content-type":"...","content-length":"...","connection":"..."},
+      "responseUrl":"...",
+      "details":{"id":"...","name":"...","description":"...","license":"..."}}
+     }
+     ```
   
-
