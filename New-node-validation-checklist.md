@@ -41,14 +41,8 @@ The following verification tests must be completed before a MAX new node may be 
      ```
   
    - **predict** method returns the expected data structures
-     - MSG.PAYLOAD (`id`, `name`, `description`, and `license` properties):
-
-     ```
-    
-     ```
-
+     - MSG.PAYLOAD (typically a string)
      - COMPLETE MSG OBJECT (`payload`, `_msgid`, `statusCode`, `headers`, `responseUrl`, and `details` properties):
+       > The `details` property value is a model-specific data structure. 
 
-     ```
-
-     ```
+   - **...** method returns the expected data structures
