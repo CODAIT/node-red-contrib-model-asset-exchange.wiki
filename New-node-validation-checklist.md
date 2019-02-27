@@ -46,3 +46,6 @@ The following verification tests must be completed before a MAX new node may be 
        > The `details` property value is a model-specific data structure. 
 
    - **...** method returns the expected data structures
+
+- Verify that mocha tests have been defined for each method (and complete successfully)
+- Verify that the README was updated
