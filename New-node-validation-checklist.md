@@ -49,3 +49,6 @@ The following verification tests must be completed before a MAX new node may be 
 
 - Verify that mocha tests have been defined for each method (and complete successfully)
 - Verify that the README was updated
+- Verify that a new example flow was added to the `examples` directory
+- Verify that the README in the `examples` directory was updated
+- Verify that the example flow was also published on https://flows.nodered.org
