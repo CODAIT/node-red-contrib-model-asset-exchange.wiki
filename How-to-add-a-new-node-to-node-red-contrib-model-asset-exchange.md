@@ -28,7 +28,7 @@ We are using https://github.com/node-red/node-red-nodegen to generate node modul
 2. Generate the base code, replacing `inception-resnet-v2` with the appropriate name.
 
    ```
-   $ node-red-nodegen swagger/inception-resnet-v2.json --module inception-resnet-v2 --name max-inception-resnet-v2 --category "Model Asset eXchange"
+   $ node-red-nodegen swagger/inception-resnet-v2.json --module inception-resnet-v2 --name inception-resnet-v2 --category "Model Asset eXchange" --color 0bc6c0
    ```
 
 3. Remove unnecessary artifacts from the generated directory
