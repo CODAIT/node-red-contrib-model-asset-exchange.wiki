@@ -46,7 +46,6 @@ We are using https://github.com/node-red/node-red-nodegen to generate node modul
 
 2. Edit `node.html`
   * Change the value of the `icon` property from `icons.png` to `max-logo.svg`.
-  * Change the color from its default to `#0bc6c0`.
 
 ### Update the node-red-contrib-model-asset-exchange package.json
 
