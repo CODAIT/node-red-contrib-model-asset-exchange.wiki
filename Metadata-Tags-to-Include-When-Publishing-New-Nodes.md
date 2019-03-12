@@ -1,5 +1,3 @@
-# Tags
-
 Include the following tags on new nodes and flows when publishing on [flows.nodered.org](flows.nodered.org):
 
 - deep learning
